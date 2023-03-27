@@ -66,8 +66,8 @@ class OperationsContextEvolution(OperationsContext):
             assert target.deviceId <= 0xFF
             targetCode = (target.deviceId << 8) | 0x01
         elif isinstance(target, Group):
-            assert target.groudId <= 0xFF
-            targetCode = (target.groudId << 8) | 0x02
+            assert target.groupId <= 0xFF
+            targetCode = (target.groupId << 8) | 0x02
         elif isinstance(target, Scene):
             assert target.sceneId <= 0xFF
             targetCode = (target.sceneId << 8) | 0x04
@@ -99,7 +99,7 @@ class OperationsContextClassic(OperationsContext):
         if isinstance(target, Unit):
             targetId = target.deviceId
         elif isinstance(target, Group):
-            targetId = target.groudId
+            targetId = target.groupId
         elif isinstance(target, Scene):
             targetId = target.sceneId
 

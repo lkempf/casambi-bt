@@ -398,7 +398,7 @@ async def test_update_parse_groups(network: Network, mock_client: AsyncMock):
 
     assert len(network.groups) == 1
     group = network.groups[0]
-    assert group.groudId == 100
+    assert group.groupId == 100
     assert group.name == "My Group"
     assert len(group.units) == 1
     assert group.units[0].deviceId == 1

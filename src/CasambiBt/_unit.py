@@ -786,7 +786,7 @@ class Group:
     :ivar units: A list of units in this group.
     """
 
-    groudId: int
+    groupId: int
     name: str
 
     units: list[Unit]

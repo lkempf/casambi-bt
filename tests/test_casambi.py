@@ -115,7 +115,7 @@ def mock_wcb_unit():
 
 @pytest.fixture
 def mock_group(mock_unit):
-    return Group(groudId=20, name="Group 1", units=[mock_unit])
+    return Group(groupId=20, name="Group 1", units=[mock_unit])
 
 
 @pytest.fixture
