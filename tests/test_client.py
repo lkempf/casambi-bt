@@ -138,6 +138,18 @@ async def test_disconnect(client):
     assert client._callbackTask is None
 
 
+async def test_disconnect_after_link_loss(client):
+    """The Bleak client is cleaned up even after an unexpected disconnect."""
+    client._connectionState = ConnectionState.NONE
+    client._gattClient = AsyncMock()
+    client._gattClient.is_connected = False
+
+    await client.disconnect()
+
+    client._gattClient.disconnect.assert_called_once()
+    assert client._connectionState == ConnectionState.NONE
+
+
 def test_on_disconnect(client, disconnected_callback):
     client._connectionState = ConnectionState.AUTHENTICATED
     client._on_disconnect(MagicMock())

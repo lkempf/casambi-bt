@@ -257,7 +257,11 @@ class CasambiClient(ABC):
                     await self._callbackTask
             self._callbackTask = None
 
-        if self._gattClient is not None and self._gattClient.is_connected:
+        # Always disconnect the BleakClient, even if the link is already gone.
+        # On BlueZ this closes the client's own D-Bus connection and with it any
+        # StartNotify session. A leftover session makes BlueZ re-enable notifications
+        # on the next connection, before we listen, so the key exchange is lost.
+        if self._gattClient is not None:
             try:
                 await self._gattClient.disconnect()
             except BleakError:
