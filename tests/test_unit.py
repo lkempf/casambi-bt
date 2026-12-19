@@ -1,6 +1,13 @@
 import pytest
 
-from CasambiBt._unit import Unit, UnitControl, UnitControlType, UnitState, UnitType
+from CasambiBt._unit import (
+    Group,
+    Unit,
+    UnitControl,
+    UnitControlType,
+    UnitState,
+    UnitType,
+)
 
 
 def test_unit_state_dimmer():
@@ -877,3 +884,10 @@ def test_white_color_balance_not_in_unknown_controls() -> None:
     unit.setStateFromBytes(bytes([42]))
     assert unit.state is not None
     assert unit.state.unknown_controls == []
+
+
+def test_group_groud_id_alias_is_deprecated():
+    group = Group(groupId=20, name="Group 1", units=[])
+
+    with pytest.warns(DeprecationWarning, match="groudId"):
+        assert group.groudId == 20

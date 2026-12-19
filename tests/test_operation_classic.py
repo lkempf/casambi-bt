@@ -30,7 +30,7 @@ def mock_unit():
 
 @pytest.fixture
 def mock_group():
-    return Group(groudId=20, name="Group 1", units=[])
+    return Group(groupId=20, name="Group 1", units=[])
 
 
 @pytest.fixture
