@@ -790,3 +790,14 @@ class Group:
     name: str
 
     units: list[Unit]
+
+    @property
+    def groudId(self) -> int:
+        """Return `groupId`. Deprecated alias that contains a typo."""
+        warnings.warn(
+            "Group.groudId is a typo and deprecated — use groupId instead. "
+            "Will be removed in a future release.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self.groupId
